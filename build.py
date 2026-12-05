@@ -13,7 +13,8 @@ from urllib.request import urlopen
 import yaml
 
 
-DEFAULT_RELEASE = "20261205032744"
+REPO_DIR = Path(__file__).resolve().parent
+DEFAULT_RELEASE = (REPO_DIR / "upstream-release.txt").read_text(encoding="ascii").strip()
 RELEASE_URL = "https://github.com/v2fly/domain-list-community/releases/download"
 SOURCE_NAME = "dlc.dat_plain.yml"
 RULE_SETS = (
@@ -95,7 +96,7 @@ def main():
         parser.error("--release must be a 14-digit V2Fly release tag")
 
     source = args.input.read_bytes() if args.input else download_source(args.release)
-    build(read_lists(source), args.sing_box, Path(__file__).resolve().parent / "rule-set")
+    build(read_lists(source), args.sing_box, REPO_DIR / "rule-set")
 
 
 if __name__ == "__main__":
